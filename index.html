@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Outsource Interactive Prototype</title>
+    <meta name="description" content="A static web recreation of the 2009 Outsource Interactive iPhone prototype.">
+    <link rel="icon" href="assets/outsource_icon.png">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="shell" aria-label="Outsource Interactive prototype">
+      <section class="game-surface">
+        <div class="topbar">
+          <div class="brand">
+            <img src="assets/outsource_icon.png" alt="" aria-hidden="true">
+            <span>Outsource</span>
+          </div>
+          <div class="readouts">
+            <span id="stageReadout">Stage 1</span>
+            <span id="statusReadout">00:00</span>
+          </div>
+        </div>
+
+        <div class="viewport">
+          <canvas id="gameCanvas" width="480" height="672" tabindex="0" aria-label="Outsource puzzle board"></canvas>
+          <div id="introOverlay" class="intro-overlay">
+            <video
+              id="introVideo"
+              poster="assets/texture_splash_screen.png"
+              playsinline
+            >
+              <source src="assets/outsource_intro_video.mp4" type="video/mp4">
+              <source src="assets/outsource_intro_video.mov" type="video/quicktime">
+            </video>
+            <div class="intro-actions">
+              <button id="playIntroButton" class="icon-button large" type="button" title="Play intro" aria-label="Play intro">&#9654;</button>
+              <button id="skipIntroButton" class="icon-button" type="button" title="Skip intro" aria-label="Skip intro">&#8627;</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls" aria-label="Puzzle controls">
+          <button class="icon-button" type="button" data-slide="up" title="Slide up" aria-label="Slide up">&uarr;</button>
+          <div class="control-row">
+            <button class="icon-button" type="button" data-slide="left" title="Slide left" aria-label="Slide left">&larr;</button>
+            <button id="restartButton" class="icon-button" type="button" title="Restart stage" aria-label="Restart stage">&#8635;</button>
+            <button class="icon-button" type="button" data-slide="right" title="Slide right" aria-label="Slide right">&rarr;</button>
+          </div>
+          <button class="icon-button" type="button" data-slide="down" title="Slide down" aria-label="Slide down">&darr;</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="src/game.js"></script>
+  </body>
+</html>
